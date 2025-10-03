@@ -1,0 +1,114 @@
+:root{
+  --blue: #1e6fb8;
+  --bg: #f7f9fc;
+  --card-bg: #ffffff;
+  --text: #222;
+  --muted: #666;
+  --gap: 1rem;
+  --max-width: 1000px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+.container{max-width:var(--max-width); margin:0 auto; padding:1rem;}
+
+.site-header{
+  background: var(--blue);
+  color: #fff;
+  padding: 1rem 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+
+.site-header .container {
+  display: flex;
+  justify-content: center; 
+  align-items: center;   
+}
+
+.site-header h1{
+  margin:0;
+  font-size:2rem;      
+  font-weight:700;    
+  letter-spacing:1px;
+  text-shadow:0 1px 3px rgba(0,0,0,0.25);
+}
+
+
+main{ background: var(--bg); min-height:calc(100vh - 64px); padding-bottom:2rem; }
+
+
+.work{
+  display:flex;
+  gap: var(--gap);
+  align-items:flex-start;
+  background: var(--card-bg);
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(18,38,63,0.06);
+}
+
+
+.carousel{
+  position:relative;
+  width: 60%;
+  max-width: 700px;
+  min-width: 220px;
+  border-radius:8px;
+  overflow:hidden;
+  flex:1 1 60%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: #efefef;
+}
+.slides{ width:100%; display:block; position:relative; }
+.slide{
+  display:none;
+  width:100%;
+  height:auto;
+  max-height:60vh;
+  object-fit:cover;
+}
+.slide.active{ display:block; }
+
+
+.btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background: rgba(255,255,255,0.85);
+  border: none;
+  padding: 0.4rem 0.7rem;
+  font-size:1.6rem;
+  cursor:pointer;
+  border-radius:8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  user-select:none;
+}
+.btn:active{ transform: translateY(-50%) scale(0.98); }
+.btn.prev{ left:10px; }
+.btn.next{ right:10px; }
+
+
+.description{
+  flex: 0 0 35%;
+  padding: 0.4rem 0.6rem;
+}
+.description h2{ margin:0 0 0.5rem 0; font-size:1.1rem; color:var(--text); }
+.description p{ margin:0; color:var(--muted); line-height:1.4; font-size:0.95rem; }
+
+
+@media (max-width:800px){
+  .work{ flex-direction:column; }
+  .carousel{ width:100%; max-height:50vh; }
+  .description{ width:100%; }
+  .btn{ padding:0.35rem 0.6rem; font-size:1.3rem; }
+}
+
+
+a { color:var(--blue); text-decoration:none; }
